@@ -1332,14 +1332,12 @@ dialog.cookie-overlay { width: 100%; height: 100%; max-width: none; max-height: 
 .cta-btn .cta-icon svg { width: 1.4rem; height: 1.4rem; }
 @media (max-width: 359px) { .service-card .link-button.cta-btn { font-size: .78rem; gap: .3rem; } }
 
-/* One blue across the work cards and their buttons */
-.business-group { border-color: rgba(119, 159, 212, 0.2); background: rgba(7, 26, 49, 0.16); }
-.business-group:hover, .business-group:focus-within { background: rgba(7, 26, 49, 0.23); }
-.card-stack .service-card { border-color: rgba(119, 159, 212, 0.32); background: linear-gradient(145deg, rgba(119, 159, 212, 0.08), rgba(119, 159, 212, 0.02)), rgba(7, 26, 49, 0.22); }
-.card-stack .service-card:hover, .card-stack .service-card:focus-within { border-color: rgba(119, 159, 212, 0.6); }
-.service-card .link-button.cta-btn { border-color: #779fd4; background: rgba(119, 159, 212, .16); }
-.service-card .link-button.cta-btn:hover { background: rgba(119, 159, 212, .3); }
-.cta-btn .cta-icon { color: #b4d0f5; }
+/* AquaOasis-Web and AquaCRM stay gold; NOVEM and Lucid OS are blue */
+.project-group .service-card { border-color: rgba(119, 159, 212, 0.32); background: linear-gradient(145deg, rgba(119, 159, 212, 0.08), rgba(119, 159, 212, 0.02)), rgba(7, 26, 49, 0.22); }
+.project-group .service-card:hover, .project-group .service-card:focus-within { border-color: rgba(119, 159, 212, 0.6); }
+.project-group .service-card .link-button.cta-btn { border-color: #779fd4; background: rgba(119, 159, 212, .16); }
+.project-group .service-card .link-button.cta-btn:hover { background: rgba(119, 159, 212, .3); }
+.project-group .cta-btn .cta-icon { color: #b4d0f5; }
 
 /* AA contrast: softer page glow, brighter small text */
 body { background-image: radial-gradient(circle at 15% 12%, rgba(101, 162, 97, 0.18) 0px, transparent 44%), radial-gradient(circle at 80% 95%, rgba(74, 126, 82, 0.18) 0px, transparent 40%), radial-gradient(circle, rgba(112, 151, 102, 0.08), transparent 64%), linear-gradient(140deg, rgb(31, 67, 45) 0px, rgb(23, 62, 38) 40%, rgb(15, 38, 24) 100%); }
