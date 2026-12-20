@@ -1346,3 +1346,7 @@ body { background-image: radial-gradient(circle at 15% 12%, rgba(101, 162, 97, 0
 body .legal-nav a:last-child, body .legal-nav a, body .legal-kicker, body .legal-footer a { color: #fbe5bd; }
 .legal-updated { color: #def59a; }
 body .legal-copy p, body .legal-copy li { color: #e9e2d2; }
+
+/* Required-field stars */
+.pop .req { color: #f4d7a8; font-weight: 700; }
+.pop .req-key { margin: 0; color: #d5ccb9; font-size: .875rem; }
