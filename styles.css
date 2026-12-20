@@ -1340,8 +1340,3 @@ dialog.cookie-overlay { width: 100%; height: 100%; max-width: none; max-height: 
 .service-card .link-button.cta-btn { border-color: #779fd4; background: rgba(119, 159, 212, .16); }
 .service-card .link-button.cta-btn:hover { background: rgba(119, 159, 212, .3); }
 .cta-btn .cta-icon { color: #b4d0f5; }
-
-/* Card buttons: solid cream so they stand apart from the blue cards */
-.card-stack .service-card .link-button.cta-btn { border-color: #f1dfbd; background: #f1dfbd; color: #10233a; }
-.card-stack .service-card .link-button.cta-btn:hover { background: #fbeed3; }
-.card-stack .service-card .link-button.cta-btn .cta-icon { color: #10233a; }
