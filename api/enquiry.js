@@ -42,12 +42,13 @@ function buildMessage(body) {
   if (body.consent !== true) return null;
 
   if (body.kind === 'list') {
-    if (!email || !LISTS.includes(body.list)) return null;
+    const name = oneLine(body.name, 120);
+    if (!name || !email || !LISTS.includes(body.list)) return null;
     return layout({
-      subject: `${body.list} waiting list: ${email}`,
-      title: `${body.list}: new waiting list signup`,
+      subject: `${body.list} waiting list: ${name}`,
+      title: `${name} joined the ${body.list} waiting list`,
       source: `"Coming soon" button on the ${body.list} card`,
-      rows: [['Waiting list', body.list], ['Email', email]],
+      rows: [['Name', name], ['Waiting list', body.list], ['Email', email]],
       replyTo: email,
     });
   }
