@@ -1358,3 +1358,10 @@ body .legal-copy p, body .legal-copy li { color: #e9e2d2; }
 /* Spam trap: off screen, never focused */
 .pop .pop-form input.trap { position: absolute; left: -9999px; width: 1px; height: 1px; min-height: 0; padding: 0; border: 0; }
 .pop .pop-primary:disabled { opacity: .7; cursor: wait; }
+
+/* Email and phone icons under the location line */
+.hero-contact { display: flex; justify-content: center; gap: 12px; margin-top: 14px; }
+.hero-contact-link { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(215, 181, 109, 0.6); color: #e8c987; background: transparent; transition: background-color .15s, border-color .15s, color .15s; }
+.hero-contact-link svg { width: 20px; height: 20px; }
+.hero-contact-link:hover { background: rgba(215, 181, 109, 0.14); border-color: #e8c987; color: #f4dba5; }
+.hero-contact-link:focus-visible { outline: 2px solid #f4dba5; outline-offset: 3px; }
