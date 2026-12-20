@@ -1358,3 +1358,6 @@ body .legal-copy p, body .legal-copy li { color: #e9e2d2; }
 /* Spam trap: off screen, never focused */
 .pop .pop-form input.trap { position: absolute; left: -9999px; width: 1px; height: 1px; min-height: 0; padding: 0; border: 0; }
 .pop .pop-primary:disabled { opacity: .7; cursor: wait; }
+
+/* The new photo is already framed: no extra zoom or offset */
+.avatar-wrap img { transform: none; object-position: center; }
