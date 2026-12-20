@@ -1,6 +1,6 @@
 // Popups and forms. Forms post to /api/enquiry, which emails Ed through Resend.
 (() => {
-  const EMAIL = 'edwardhallam07@gmail.com';
+  const EMAIL = 'ed@aquaoasis-web.com';
   let list = '';
 
   // If sending fails, offer a ready-written email so nothing typed is lost.
