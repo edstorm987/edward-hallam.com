@@ -236,12 +236,20 @@ body::before {
   box-shadow: 0 0 0 5px rgba(7, 26, 49, 0.36), 0 16px 32px rgba(4, 13, 26, 0.35);
 }
 
+.avatar-image {
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
 .avatar-wrap img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 999px;
+  object-position: center 39%;
   display: block;
+  transform: scale(1.2);
+  transform-origin: right center;
 }
 
 .avatar-wrap::after {
@@ -552,6 +560,10 @@ h2 {
   margin-top: 0.28rem;
 }
 
+.social-grid .website-link {
+  grid-area: 2 / 1;
+}
+
 @media (min-width: 600px) {
   .social-grid {
     grid-template-columns: 1fr 1fr;
@@ -594,7 +606,7 @@ h2 {
     background:
       linear-gradient(180deg, rgba(6, 23, 45, 0.54), rgba(11, 22, 15, 0.9)),
       linear-gradient(145deg, rgba(51, 92, 143, 0.52), rgba(127, 168, 106, 0.22)),
-      url('assets/edward-hallam-profile.jpg') center / cover;
+      url('assets/edward-hallam-profile-camera.jpg') center / cover;
     opacity: 0.44;
     filter: blur(2px) saturate(0.85);
     transform: scale(1.04);
@@ -1241,3 +1253,95 @@ h2 {
 .cookie-note { color: var(--muted); font-size: .72rem; line-height: 1.5; }
 .cookie-panel footer { justify-content: flex-end; margin-top: 1rem; }
 @media (max-width: 620px) { .cookie-banner { grid-template-columns: 1fr; gap: .85rem; } .cookie-actions { display: grid; grid-template-columns: 1fr 1fr; } .cookie-actions button { width: 100%; } .cookie-panel { padding: 1rem; } }
+
+/* Switch into website mode (with the shared mode transition). */
+.eh-name { view-transition-name: eh-name; }
+.about-me-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  margin-top: 0.9rem;
+  padding: 0 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+.about-me-button span { transition: transform 0.25s ease; }
+.about-me-button:hover,
+.about-me-button:focus-visible {
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.06), var(--shadow);
+  transform: translateY(-1px);
+}
+.about-me-button:hover span,
+.about-me-button:focus-visible span { transform: translateX(3px); }
+
+/* Privacy page: same serif headings as the link tree */
+.legal-home, .legal-hero h1, .legal-section h2, .cookie-panel h2 { font-family: "Cormorant Garamond", Georgia, serif; }
+.legal-section h2 { font-size: clamp(1.45rem, 3vw, 1.7rem); }
+.legal-footer a { color: #e2bd80; font-weight: 700; }
+
+/* Popups: solid dark panel, large text and touch targets, clear focus. */
+.pop, .cookie-overlay .cookie-panel { background: #17291d; color: #f7f4ec; }
+.pop { width: min(30rem, calc(100% - 1.5rem)); max-height: min(92svh, 46rem); overflow-y: auto; overscroll-behavior: contain; border: 1px solid #7f9a76; border-radius: 1.1rem; padding: 1.4rem; font-size: 1rem; line-height: 1.5; text-align: left; box-shadow: var(--shadow); }
+.pop::backdrop { background: rgba(4, 12, 7, .82); }
+body:has(dialog[open]) { overflow: hidden; }
+.pop-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: .8rem; }
+.pop h2 { margin: .35rem 0 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.7rem; line-height: 1.15; }
+.pop-close { flex: 0 0 auto; width: 2.75rem; height: 2.75rem; border: 1px solid #7f9a76; border-radius: 999px; background: transparent; color: inherit; font-size: 1rem; cursor: pointer; }
+.pop-intro { margin: 0 0 1rem; color: #e6dfcf; }
+.pop-form { display: grid; gap: .45rem; }
+.pop-form label { font-size: .95rem; font-weight: 600; margin-top: .4rem; }
+.pop-form label small { font-weight: 400; color: #d5ccb9; }
+.pop-form input:not([type="checkbox"]), .pop-form textarea { width: 100%; min-height: 3rem; border: 1px solid #7f9a76; border-radius: .7rem; background: #0d1a12; color: #f7f4ec; padding: .75rem .9rem; font: inherit; font-size: 1rem; }
+.pop-form textarea { resize: vertical; }
+.pop-form .pop-consent { display: flex; align-items: flex-start; gap: .75rem; margin: .7rem 0 .3rem; color: #e6dfcf; font-size: .9rem; font-weight: 400; line-height: 1.45; }
+.pop-consent input { flex: 0 0 auto; width: 1.4rem; height: 1.4rem; margin: 0; accent-color: #e2bd80; }
+.pop a { color: #efcd92; font-weight: 700; text-underline-offset: .18em; }
+.pop-primary, .pop-secondary { min-height: 3rem; border: 1px solid #e2bd80; border-radius: .7rem; padding: .7rem 1rem; font: inherit; font-weight: 700; cursor: pointer; }
+.pop-primary { margin-top: .5rem; background: #e2bd80; color: #172016; }
+.pop-secondary { background: transparent; color: #f7f4ec; }
+.pop-done { margin: 1rem 0 0; border: 1px solid #e2bd80; border-radius: .7rem; padding: .8rem .9rem; overflow-wrap: anywhere; }
+.pop [hidden] { display: none; }
+body { padding-bottom: 5rem; }
+:is(button, a, input, textarea):focus-visible { outline: 3px solid #f4d7a8; outline-offset: 2px; }
+/* Cookie banner and settings */
+dialog.cookie-overlay:not([open]) { display: none; }
+dialog.cookie-overlay { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; color: inherit; }
+.cookie-reopen { min-height: 44px; font-size: .85rem; }
+.cookie-banner p, .cookie-banner a, .cookie-actions button, .cookie-panel button, .cookie-panel label small, .cookie-note { font-size: .9rem; }
+.cookie-actions button, .cookie-panel button { min-height: 44px; }
+.cookie-panel header p { font-size: .8rem; }
+.cookie-panel label input { width: 1.4rem; height: 1.4rem; flex: 0 0 auto; }
+.cookie-banner { max-height: 80svh; overflow-y: auto; }
+.pop-form label small { font-size: .9rem; }
+.cookie-panel header p { font-size: .875rem; }
+
+/* Card buttons: one style and size, different icons */
+.service-card .link-button.cta-btn { display: flex; align-items: center; justify-content: center; gap: .45rem; width: 100%; min-height: 4rem; font-size: .875rem; font-weight: 700; line-height: 1.3; white-space: nowrap; letter-spacing: normal; text-transform: none; border: 1px solid #e2bd80; background: rgba(226, 189, 128, .12); color: #f7f4ec; padding: .6rem .4rem; text-align: center; }
+.service-card .link-button.cta-btn:hover { background: rgba(226, 189, 128, .22); }
+.cta-btn .cta-label { flex: 0 1 auto; }
+.cta-btn .cta-icon { display: grid; place-items: center; flex: 0 0 auto; width: 1.4rem; height: 1.4rem; margin: 0; background: none; color: #efcd92; }
+.cta-btn .cta-icon svg { width: 1.4rem; height: 1.4rem; }
+@media (max-width: 359px) { .service-card .link-button.cta-btn { font-size: .78rem; gap: .3rem; } }
+
+/* One blue across the work cards and their buttons */
+.business-group { border-color: rgba(119, 159, 212, 0.2); background: rgba(7, 26, 49, 0.16); }
+.business-group:hover, .business-group:focus-within { background: rgba(7, 26, 49, 0.23); }
+.card-stack .service-card { border-color: rgba(119, 159, 212, 0.32); background: linear-gradient(145deg, rgba(119, 159, 212, 0.08), rgba(119, 159, 212, 0.02)), rgba(7, 26, 49, 0.22); }
+.card-stack .service-card:hover, .card-stack .service-card:focus-within { border-color: rgba(119, 159, 212, 0.6); }
+.service-card .link-button.cta-btn { border-color: #779fd4; background: rgba(119, 159, 212, .16); }
+.service-card .link-button.cta-btn:hover { background: rgba(119, 159, 212, .3); }
+.cta-btn .cta-icon { color: #b4d0f5; }
+
+/* Card buttons: solid cream so they stand apart from the blue cards */
+.card-stack .service-card .link-button.cta-btn { border-color: #f1dfbd; background: #f1dfbd; color: #10233a; }
+.card-stack .service-card .link-button.cta-btn:hover { background: #fbeed3; }
+.card-stack .service-card .link-button.cta-btn .cta-icon { color: #10233a; }
