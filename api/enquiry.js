@@ -2,7 +2,7 @@
 // through Resend. Needs RESEND_API_KEY in the Vercel project's environment.
 // ENQUIRY_TO and ENQUIRY_FROM are optional overrides.
 const DEFAULT_TO = 'edwardhallam07@gmail.com';
-const DEFAULT_FROM = 'Edward Hallam website <onboarding@resend.dev>';
+const DEFAULT_FROM = 'edward-hallam.com <onboarding@resend.dev>';
 const LISTS = ['AquaCRM', 'NOVEM', 'Lucid OS'];
 const EMAIL_PATTERN = /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/;
 
@@ -19,6 +19,23 @@ function sameSite(req) {
   }
 }
 
+const escapeHtml = (value) => value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+// One layout for every email: what it is, where it came from, then the details.
+function layout({ subject, title, source, rows, message, replyTo }) {
+  const when = new Date().toLocaleString('en-GB', { timeZone: 'Europe/London', dateStyle: 'full', timeStyle: 'short' });
+  const reply = replyTo ? `Press Reply to answer ${replyTo}.` : 'No email address was given, so call or text the number above.';
+  const all = [...rows, ['From', source], ['Received', when]];
+
+  const text = [title.toUpperCase(), '', ...all.map(([label, value]) => `${label}: ${value}`), ...(message ? ['', 'Message:', message] : []), '', reply].join('\n');
+
+  const cells = all.map(([label, value]) => `<tr><td style="padding:8px 16px 8px 0;color:#5b6660;vertical-align:top;white-space:nowrap">${escapeHtml(label)}</td><td style="padding:8px 0;font-weight:bold;color:#17291d">${escapeHtml(value)}</td></tr>`).join('');
+  const note = message ? `<p style="margin:20px 0 6px;color:#5b6660">Message</p><p style="margin:0;padding:14px;background:#f4f1ea;border-radius:8px;color:#17291d;white-space:pre-wrap">${escapeHtml(message)}</p>` : '';
+  const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5;max-width:560px;border:1px solid #d9d3c5;border-radius:12px;overflow:hidden"><div style="background:#17291d;color:#f7f4ec;padding:18px 20px"><div style="font-size:13px;color:#e2bd80">edward-hallam.com</div><div style="font-size:21px;font-weight:bold">${escapeHtml(title)}</div></div><div style="padding:16px 20px 20px"><table style="border-collapse:collapse">${cells}</table>${note}<p style="margin:20px 0 0;color:#5b6660">${escapeHtml(reply)}</p></div></div>`;
+
+  return { subject, text, html, replyTo };
+}
+
 function buildMessage(body) {
   const email = oneLine(body.email, 200);
   if (email && !EMAIL_PATTERN.test(email)) return null;
@@ -26,18 +43,27 @@ function buildMessage(body) {
 
   if (body.kind === 'list') {
     if (!email || !LISTS.includes(body.list)) return null;
-    return { subject: `${body.list} mailing list signup`, text: `List: ${body.list}\nEmail: ${email}`, replyTo: email };
+    return layout({
+      subject: `${body.list} waiting list: ${email}`,
+      title: `${body.list}: new waiting list signup`,
+      source: `"Coming soon" button on the ${body.list} card`,
+      rows: [['Waiting list', body.list], ['Email', email]],
+      replyTo: email,
+    });
   }
 
   if (body.kind === 'enquiry') {
     const name = oneLine(body.name, 120);
     const number = oneLine(body.number, 60);
     if (!name || !number) return null;
-    const message = clean(body.message, 4000);
-    const lines = [`Name: ${name}`, `Number: ${number}`];
-    if (email) lines.push(`Email: ${email}`);
-    if (message) lines.push('', message);
-    return { subject: `Website enquiry from ${name}`, text: lines.join('\n'), replyTo: email };
+    return layout({
+      subject: `Website enquiry: ${name}`,
+      title: `New enquiry from ${name}`,
+      source: '"Let’s talk" form ("let’s get in touch" link)',
+      rows: [['Name', name], ['Number', number], ...(email ? [['Email', email]] : [])],
+      message: clean(body.message, 4000),
+      replyTo: email,
+    });
   }
 
   return null;
@@ -78,6 +104,7 @@ module.exports = async (req, res) => {
         to: [process.env.ENQUIRY_TO || DEFAULT_TO],
         subject: message.subject,
         text: message.text,
+        html: message.html,
         ...(message.replyTo ? { reply_to: message.replyTo } : {}),
       }),
       signal: AbortSignal.timeout(8000),
