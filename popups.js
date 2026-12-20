@@ -18,7 +18,7 @@
       event.preventDefault();
       const form = event.currentTarget;
       const subject = pop.id === 'notify-pop' ? `${list} mailing list` : form.dataset.subject;
-      send(subject, [...new FormData(form)].map(([key, value]) => `${key[0].toUpperCase()}${key.slice(1)}: ${value}`));
+      send(subject, [...new FormData(form)].filter(([, value]) => value.trim()).map(([key, value]) => `${key[0].toUpperCase()}${key.slice(1)}: ${value}`));
       pop.querySelector('.pop-done').hidden = false;
     });
   });
