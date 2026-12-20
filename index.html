@@ -119,11 +119,12 @@
       <p class="pop-intro" id="notify-intro"></p>
       <form class="pop-form" data-subject="Mailing list">
         <p class="req-key"><span class="req" aria-hidden="true">*</span> Required</p>
+        <input class="trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <label for="notify-email">Email address<span class="req" aria-hidden="true"> *</span></label><input id="notify-email" name="email" type="email" autocomplete="email"  required />
         <label class="pop-consent"><input type="checkbox" required /><span>You can email me about this. <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a><span class="req" aria-hidden="true"> *</span></span></label>
         <button class="pop-primary" type="submit">Join the list</button>
       </form>
-      <p class="pop-done" role="status" hidden>Nearly there: press <strong>send</strong> in the email that opened. Nothing opened? Email <a href="mailto:edwardhallam07@gmail.com">edwardhallam07@gmail.com</a>.</p>
+      <p class="pop-done" role="status" hidden></p>
     </dialog>
 
     <dialog class="pop" id="contact-pop" aria-labelledby="contact-title">
@@ -131,6 +132,7 @@
       <p class="pop-intro">Please tell me how I can help you and I will get back to you.</p>
       <form class="pop-form" data-subject="Personal site enquiry">
         <p class="req-key"><span class="req" aria-hidden="true">*</span> Required</p>
+        <input class="trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <label for="contact-name">Your name<span class="req" aria-hidden="true"> *</span></label><input id="contact-name" name="name" type="text" autocomplete="name" required />
         <label for="contact-number">Your number<span class="req" aria-hidden="true"> *</span></label><input id="contact-number" name="number" type="tel" autocomplete="tel" required />
         <label for="contact-email">Email <small>(optional)</small></label><input id="contact-email" name="email" type="email" autocomplete="email" />
@@ -138,7 +140,7 @@
         <label class="pop-consent"><input type="checkbox" required /><span>You can use these details to reply to my enquiry. <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a><span class="req" aria-hidden="true"> *</span></span></label>
         <button class="pop-primary" type="submit">Send enquiry</button>
       </form>
-      <p class="pop-done" role="status" hidden>Nearly there: press <strong>send</strong> in the email that opened. Nothing opened? Email <a href="mailto:edwardhallam07@gmail.com">edwardhallam07@gmail.com</a>.</p>
+      <p class="pop-done" role="status" hidden></p>
     </dialog>
 
     <button class="cookie-reopen" type="button" data-cookie-reopen>Cookie settings</button>

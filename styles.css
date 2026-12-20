@@ -1354,3 +1354,7 @@ body .legal-copy p, body .legal-copy li { color: #e9e2d2; }
 /* Popup send buttons match the card buttons */
 .pop .pop-primary { min-height: 3.5rem; border: 1px solid #e2bd80; background: rgba(226, 189, 128, .18); color: #f7f4ec; font-size: 1rem; }
 .pop .pop-primary:hover { background: rgba(226, 189, 128, .28); }
+
+/* Spam trap: off screen, never focused */
+.pop .pop-form input.trap { position: absolute; left: -9999px; width: 1px; height: 1px; min-height: 0; padding: 0; border: 0; }
+.pop .pop-primary:disabled { opacity: .7; cursor: wait; }

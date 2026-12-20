@@ -1,11 +1,16 @@
-// Popups. No sign-up service is live yet, so sending opens a
-// ready-written email to Ed; change send() when there is one.
+// Popups and forms. Forms post to /api/enquiry, which emails Ed through Resend.
 (() => {
   const EMAIL = 'edwardhallam07@gmail.com';
-  const send = (subject, lines) => {
-    location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
-  };
   let list = '';
+
+  // If sending fails, offer a ready-written email so nothing typed is lost.
+  const failed = (done, subject, data) => {
+    const link = document.createElement('a');
+    const lines = Object.entries(data).filter(([key, value]) => !['kind', 'consent', 'website'].includes(key) && value).map(([key, value]) => `${key}: ${value}`);
+    link.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+    link.textContent = 'email it to me instead';
+    done.replaceChildren('Sorry, that didn’t send. Try again, or ', link, ` (${EMAIL}).`);
+  };
 
   document.querySelectorAll('.pop').forEach((pop) => {
     pop.querySelector('[data-close]').addEventListener('click', () => pop.close());
@@ -14,12 +19,31 @@
       const box = pop.getBoundingClientRect();
       if (event.target === pop && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)) pop.close();
     });
-    pop.querySelector('.pop-form')?.addEventListener('submit', (event) => {
+    pop.querySelector('.pop-form')?.addEventListener('submit', async (event) => {
       event.preventDefault();
       const form = event.currentTarget;
-      const subject = pop.id === 'notify-pop' ? `${list} mailing list` : form.dataset.subject;
-      send(subject, [...new FormData(form)].filter(([, value]) => value.trim()).map(([key, value]) => `${key[0].toUpperCase()}${key.slice(1)}: ${value}`));
-      pop.querySelector('.pop-done').hidden = false;
+      const button = form.querySelector('[type="submit"]');
+      if (button.disabled) return;
+      const done = pop.querySelector('.pop-done');
+      const isList = pop.id === 'notify-pop';
+      const data = { ...Object.fromEntries(new FormData(form)), kind: isList ? 'list' : 'enquiry', consent: form.querySelector('[type="checkbox"]').checked };
+      if (isList) data.list = list;
+      const label = button.textContent;
+      button.disabled = true;
+      button.textContent = 'Sending…';
+      done.hidden = true;
+      try {
+        const response = await fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+        if (!response.ok) throw new Error('send failed');
+        form.reset();
+        done.textContent = isList ? 'Thanks, you’re on the list.' : 'Thanks, that’s sent. I’ll get back to you.';
+      } catch {
+        failed(done, isList ? `${list} mailing list` : 'Website enquiry', data);
+      }
+      button.disabled = false;
+      button.textContent = label;
+      done.hidden = false;
+      done.scrollIntoView({ block: 'nearest' });
     });
   });
 
@@ -34,5 +58,4 @@
     }
     pop.showModal();
   }));
-
 })();
