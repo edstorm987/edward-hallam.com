@@ -23,7 +23,8 @@
     });
   });
 
-  document.querySelectorAll('[data-open]').forEach((button) => button.addEventListener('click', () => {
+  document.querySelectorAll('[data-open]').forEach((button) => button.addEventListener('click', (event) => {
+    event.preventDefault();
     const pop = document.getElementById(button.dataset.open);
     pop.querySelector('.pop-done').hidden = true;
     if (button.dataset.list) {
@@ -33,4 +34,15 @@
     }
     pop.showModal();
   }));
+
+  document.querySelector('[data-copy]').addEventListener('click', async (event) => {
+    const status = document.querySelector('#contact-pop .pop-done');
+    try {
+      await navigator.clipboard.writeText(event.currentTarget.dataset.copy);
+      status.textContent = 'Copied. Paste it into your email.';
+    } catch {
+      status.textContent = 'Couldn’t copy. Press and hold the address above to copy it.';
+    }
+    status.hidden = false;
+  });
 })();

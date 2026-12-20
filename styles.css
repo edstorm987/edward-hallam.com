@@ -1346,3 +1346,7 @@ body { background-image: radial-gradient(circle at 15% 12%, rgba(101, 162, 97, 0
 body .legal-nav a:last-child, body .legal-nav a, body .legal-kicker, body .legal-footer a { color: #fbe5bd; }
 .legal-updated { color: #def59a; }
 body .legal-copy p, body .legal-copy li { color: #e9e2d2; }
+
+/* Contact popup */
+.contact-address { margin: 0 0 .5rem; border: 1px solid #7f9a76; border-radius: .7rem; padding: .8rem .9rem; font-weight: 700; overflow-wrap: anywhere; user-select: all; }
+.pop a.pop-secondary { display: grid; place-items: center; color: #f7f4ec; text-decoration: none; }
